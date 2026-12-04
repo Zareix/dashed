@@ -155,6 +155,13 @@ export const hermesSchema = z.object({
     webuiUrl: z.url().optional().describe("WebUI URL"),
   }),
 })
+export const zhermexSchema = z.object({
+  type: z.literal("zhermex"),
+  config: baseConfig.extend({
+    apiKey: z.string().describe("API Token"),
+    webuiUrl: z.url().optional().describe("WebUI URL"),
+  }),
+})
 export const ourHomeSchema = z.object({
   type: z.literal("our-home"),
   config: withApiKey,
@@ -185,6 +192,7 @@ export const WIDGETS = z.discriminatedUnion("type", [
   pocketIdSchema,
   dockstackSchema,
   hermesSchema,
+  zhermexSchema,
   ourHomeSchema,
   rssSchema,
   iframeSchema,

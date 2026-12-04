@@ -27,6 +27,7 @@ import { SubtrackerWidget } from "~/components/service/widget/widgets/subtracker
 import { TraefikWidget } from "~/components/service/widget/widgets/traefik"
 import UptimeKumaWidget from "~/components/service/widget/widgets/uptime-kuma"
 import { VinceWidget } from "~/components/service/widget/widgets/vince"
+import { ZhermexWidget } from "~/components/service/widget/widgets/zhermex"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "~/components/ui/hover-card"
 import { queryClient } from "~/lib/store"
 import type { WIDGETS } from "~/lib/widgets"
@@ -120,6 +121,8 @@ export const Widget = ({ widget }: { widget: WIDGETS }) => {
       return <DockstackWidget config={widget.config} />
     case "hermes":
       return <HermesWidget config={widget.config} />
+    case "zhermex":
+      return <ZhermexWidget config={widget.config} />
     case "our-home":
       return <OurHomeWidget config={widget.config} />
     case "iframe":

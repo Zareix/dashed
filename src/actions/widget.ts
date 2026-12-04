@@ -27,6 +27,7 @@ import {
   traefikSchema,
   uptimeKumaSchema,
   vinceSchema,
+  zhermexSchema,
 } from "~/lib/widgets"
 
 import * as arcane from "../lib/widgets/arcane"
@@ -55,6 +56,7 @@ import * as subtracker from "../lib/widgets/subtracker"
 import * as traefik from "../lib/widgets/traefik"
 import * as uptimeKuma from "../lib/widgets/uptime-kuma"
 import * as vince from "../lib/widgets/vince"
+import * as zhermex from "../lib/widgets/zhermex"
 
 export const widget = {
   arcane: defineAction({
@@ -156,6 +158,10 @@ export const widget = {
   iframe: defineAction({
     input: iframeSchema.shape.config,
     handler: iframe.getWidgetData,
+  }),
+  zhermex: defineAction({
+    input: zhermexSchema.shape.config,
+    handler: zhermex.getWidgetData,
   }),
   dockstack: defineAction({
     input: dockstackSchema.shape.config,
