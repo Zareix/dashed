@@ -103,7 +103,9 @@ export const getWidgetData = async (config: WidgetConfig<"zhermex">) => {
       profile: health.profile,
       activeRuns: health.active_runs.total_count,
       failedMcp: health.mcp.servers
-        .filter((server) => server.enabled && !server.connected)
+        // Les MCP sont connectés paresseusement et déconnectés après inactivité (idle) :
+        // un serveur est en erreur uniquement si `error` est renseigné (cf. `mcp.failed` côté Zhermex).
+        .filter((server) => server.enabled && !server.connected && Boolean(server.error))
         .map((server) => server.name),
       sessionsCount: health.storage.profile_sessions_count,
       messagesCount: health.storage.profile_messages_count,
