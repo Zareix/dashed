@@ -1,11 +1,15 @@
 import { useQuery } from "@tanstack/react-query"
 import { actions } from "astro:actions"
 import {
+  CarIcon,
   CreditCardIcon,
   DropletsIcon,
   ExternalLinkIcon,
   FootprintsIcon,
+  HouseIcon,
+  PackageIcon,
   PawPrintIcon,
+  PieChartIcon,
   UtensilsIcon,
 } from "lucide-react"
 
@@ -15,6 +19,51 @@ import type { WIDGETS } from "~/lib/widgets"
 type Props = {
   config: Extract<WIDGETS, { type: "our-home" }>["config"]
 }
+
+const MODULES = [
+  {
+    id: "dogday",
+    label: "DogDay",
+    path: "/dogday",
+    icon: PawPrintIcon,
+    badgeClass: "bg-orange-500 text-white dark:bg-orange-400 dark:text-orange-950",
+  },
+  {
+    id: "subs",
+    label: "Abonnements",
+    path: "/subs",
+    icon: CreditCardIcon,
+    badgeClass: "bg-violet-600 text-white dark:bg-violet-400 dark:text-violet-950",
+  },
+  {
+    id: "budget",
+    label: "Budget",
+    path: "/budget",
+    icon: PieChartIcon,
+    badgeClass: "bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950",
+  },
+  {
+    id: "inventory",
+    label: "Inventaire",
+    path: "/inventory",
+    icon: PackageIcon,
+    badgeClass: "bg-amber-500 text-amber-950 dark:bg-amber-400 dark:text-amber-950",
+  },
+  {
+    id: "car",
+    label: "Voiture",
+    path: "/car",
+    icon: CarIcon,
+    badgeClass: "bg-sky-600 text-white dark:bg-sky-400 dark:text-sky-950",
+  },
+  {
+    id: "house",
+    label: "Maison",
+    path: "/house",
+    icon: HouseIcon,
+    badgeClass: "bg-rose-600 text-white dark:bg-rose-400 dark:text-rose-950",
+  },
+] as const
 
 const formatRelativeCompact = (iso: string | null): string => {
   if (!iso) return "—"
@@ -79,13 +128,31 @@ export const OurHomeWidget = ({ config }: Props) => {
   }
 
   const { dogday, subs } = data
+  const baseUrl = config.url.replace(/\/+$/, "")
   const pottyLabel =
     dogday.lastPottyType === "pee" ? "Pipi" : dogday.lastPottyType === "poo" ? "Caca" : null
 
   return (
     <div className="w-88 space-y-3 text-sm">
+      {/* Raccourcis modules */}
+      <div className="mx-auto flex items-center justify-around">
+        {MODULES.map((mod) => (
+          <a
+            key={mod.id}
+            href={`${baseUrl}${mod.path}`}
+            target="_blank"
+            rel="noreferrer"
+            title={mod.label}
+            aria-label={mod.label}
+            className={`flex size-9 items-center justify-center rounded-lg shadow-xs transition-transform hover:scale-105 ${mod.badgeClass}`}
+          >
+            <mod.icon className="size-4.5" />
+          </a>
+        ))}
+      </div>
+
       {/* DogDay */}
-      <div className="space-y-1.5">
+      <div className="space-y-1.5 border-t pt-2.5">
         <a
           href={dogday.url}
           target="_blank"
