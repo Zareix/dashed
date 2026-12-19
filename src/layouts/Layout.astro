@@ -1,8 +1,12 @@
 ---
 import { Font } from "astro:assets";
 import { Toaster } from "~/components/ui/sonner";
+import { getCustomCss } from "~/lib/theme";
 
 import "../styles/global.css";
+
+const customCss = await getCustomCss();
+const safeCustomCss = customCss.replace(/<\/style/gi, "<\\/style");
 ---
 
 <html lang="en">
@@ -18,6 +22,7 @@ import "../styles/global.css";
       <slot />
     </main>
     <Toaster client:load />
+    <style id="custom-theme-css" is:inline set:html={safeCustomCss} />
   </body>
 </html>
 

@@ -73,6 +73,11 @@ export const servicesRelations = relations(serviceTable, ({ one }) => ({
   }),
 }))
 
+export const settingTable = sqliteTable("setting", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+})
+
 export type AlternativeUrl = {
   url: string
   name: string
