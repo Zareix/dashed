@@ -1,8 +1,12 @@
 ---
 import { Font } from "astro:assets";
 import { Toaster } from "~/components/ui/sonner";
+import { getCustomCss } from "~/lib/theme";
 
 import "../styles/global.css";
+
+const customCss = await getCustomCss();
+const safeCustomCss = customCss.replace(/<\/style/gi, "<\\/style");
 ---
 
 <html lang="en">
@@ -12,6 +16,7 @@ import "../styles/global.css";
     <title>Dashed</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-sans" preload />
+    <style id="custom-theme-css" is:inline set:html={safeCustomCss} />
   </head>
   <body class="relative font-sans">
     <main class="flex min-h-screen flex-col items-center p-2 pb-16 isolate">

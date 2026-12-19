@@ -3,11 +3,10 @@ import HouseIcon from "@lucide/astro/icons/house";
 import { AdminPage } from "~/components/admin";
 import { ImportButton } from "~/components/admin/import";
 import { ExportButton } from "~/components/admin/export";
+import { ThemeButton } from "~/components/admin/theme";
 import { CreateCategoryButton } from "~/components/category/create";
 import { ReorderCategoriesButton } from "~/components/category/reorder";
 import Layout from "~/layouts/Layout.astro";
-
-export const prerender = true;
 ---
 
 <Layout>
@@ -22,6 +21,7 @@ export const prerender = true;
         <div class="h-5 bg-foreground w-px hidden sm:block"></div>
         <ImportButton client:load />
         <ExportButton client:load />
+        <ThemeButton client:load />
       </div>
     </div>
     <AdminPage client:load />
