@@ -11,8 +11,8 @@
     "compile": "bun build ./dist/server/entry.mjs --compile --bytecode --outfile dashed",
     "preview": "bun ./dist/server/entry.mjs",
     "astro": "astro",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "astro sync && oxlint",
+    "lint:fix": "astro sync && oxlint --fix",
     "format": "oxfmt",
     "check": "bun run format && bun run lint:fix && astro check"
   },
